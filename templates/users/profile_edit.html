@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-title">Profilni tahrirlash</h1></div></div>
+<div class="container">
+    <div class="auth-card" style="max-width:600px;margin:2rem auto">
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Ism</label>
+                    <input type="text" name="first_name" class="form-input" value="{{ user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <label>Familiya</label>
+                    <input type="text" name="last_name" class="form-input" value="{{ user.last_name }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" class="form-input" value="{{ user.email }}">
+            </div>
+            <div class="form-row-between" style="margin-top:1rem">
+                <a href="{% url 'users:profile' %}" class="btn btn-outline">Bekor qilish</a>
+                <button type="submit" class="btn btn-gold">Saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

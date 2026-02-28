@@ -1,0 +1,49 @@
+<!-- Product Card Component -->
+<div class="product-card fade-up">
+    {% if product.discount_percent %}
+    <div class="product-badge badge-sale">-{{ product.discount_percent }}%</div>
+    {% elif product.is_new %}
+    <div class="product-badge badge-new">Yangi</div>
+    {% endif %}
+
+    <a href="{% url 'products:product_detail' product.slug %}" class="product-image-link">
+        <div class="product-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+                <div class="product-no-image"><i class="fas fa-image"></i></div>
+            {% endif %}
+        </div>
+    </a>
+
+    <div class="product-info">
+        {% if product.category %}
+        <span class="product-category">{{ product.category.name }}</span>
+        {% endif %}
+
+        <h3 class="product-name">
+            <a href="{% url 'products:product_detail' product.slug %}">{{ product.name }}</a>
+        </h3>
+
+        <div class="product-price-row">
+            <div class="product-prices">
+                <span class="product-price">{{ product.price|floatformat:0 }} so'm</span>
+                {% if product.old_price %}
+                <span class="product-old-price">{{ product.old_price|floatformat:0 }} so'm</span>
+                {% endif %}
+            </div>
+
+            {% if product.is_in_stock %}
+            <form method="post" action="{% url 'cart:add_to_cart' product.id %}" class="add-cart-form">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="add-cart-btn" title="Savatchaga qo'shish">
+                    <i class="fas fa-shopping-bag"></i>
+                </button>
+            </form>
+            {% else %}
+            <span class="out-of-stock">Tugagan</span>
+            {% endif %}
+        </div>
+    </div>
+</div>

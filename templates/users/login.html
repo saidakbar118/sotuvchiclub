@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card fade-in">
+        <div class="auth-header">
+            <div class="auth-logo">◆</div>
+            <h1>Kirish</h1>
+            <p>Hisobingizga kiring va xarid qiling</p>
+        </div>
+
+        <form method="post" action="" class="auth-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Foydalanuvchi nomi</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="username" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password', this)">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-row-between">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember"> Meni eslab qol
+                </label>
+                <a href="{% url 'users:password_reset' %}" class="forgot-link">Parolni unutdingizmi?</a>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-block btn-large">
+                <i class="fas fa-sign-in-alt"></i> Kirish
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Hisobingiz yo'qmi? <a href="{% url 'users:register' %}">Ro'yxatdan o'ting</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+    }
+}
+</script>
+{% endblock %}

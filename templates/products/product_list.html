@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Barcha mahsulotlar</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Bosh sahifa</a>
+            <span>›</span>
+            <span>Mahsulotlar</span>
+            {% if current_category %}<span>›</span><span>{{ current_category.name }}</span>{% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="products-page-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="sidebar">
+            <!-- Search -->
+            <div class="sidebar-widget">
+                <h3>Qidirish</h3>
+                <form method="get" action="" class="search-form">
+                    {% if current_category %}<input type="hidden" name="category" value="{{ current_category.slug }}">{% endif %}
+                    <div class="search-input-wrap">
+                        <input type="text" name="q" value="{{ query }}" placeholder="Mahsulot nomi..." class="search-input">
+                        <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Categories -->
+            <div class="sidebar-widget">
+                <h3>Kategoriyalar</h3>
+                <ul class="filter-list">
+                    <li>
+                        <a href="{% url 'products:product_list' %}{% if query %}?q={{ query }}{% endif %}"
+                           class="filter-link {% if not current_category %}active{% endif %}">
+                            Barchasi
+                        </a>
+                    </li>
+                    {% for cat in categories %}
+                    <li>
+                        <a href="{% url 'products:product_list' %}?category={{ cat.slug }}{% if query %}&q={{ query }}{% endif %}"
+                           class="filter-link {% if current_category == cat %}active{% endif %}">
+                            {{ cat.name }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Sort -->
+            <div class="sidebar-widget">
+                <h3>Saralash</h3>
+                <div class="sort-options">
+                    {% for sort_val, sort_label in sort_choices %}
+                    {% endfor %}
+                    <a href="?{% if query %}q={{ query }}&{% endif %}{% if current_category %}category={{ current_category.slug }}&{% endif %}sort=newest"
+                       class="sort-option {% if sort == 'newest' or not sort %}active{% endif %}">Yangilar</a>
+                    <a href="?{% if query %}q={{ query }}&{% endif %}{% if current_category %}category={{ current_category.slug }}&{% endif %}sort=price_low"
+                       class="sort-option {% if sort == 'price_low' %}active{% endif %}">Arzon narx</a>
+                    <a href="?{% if query %}q={{ query }}&{% endif %}{% if current_category %}category={{ current_category.slug }}&{% endif %}sort=price_high"
+                       class="sort-option {% if sort == 'price_high' %}active{% endif %}">Qimmat narx</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PRODUCTS AREA -->
+        <div class="products-main">
+            <!-- Result info -->
+            <div class="products-header">
+                <p class="results-count">
+                    {% if query %}
+                        "<strong>{{ query }}</strong>" uchun
+                    {% endif %}
+                    <strong>{{ products|length }}</strong> ta mahsulot topildi
+                </p>
+            </div>
+
+            {% if products %}
+            <div class="products-grid">
+                {% for product in products %}
+                {% include 'includes/product_card.html' with product=product %}
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>Mahsulot topilmadi</h3>
+                <p>Qidiruv so'rovingizni o'zgartiring yoki boshqa kategoriya tanlang.</p>
+                <a href="{% url 'products:product_list' %}" class="btn btn-gold">Barchasini ko'rish</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

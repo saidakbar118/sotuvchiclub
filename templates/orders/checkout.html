@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Buyurtma berish</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">Bosh sahifa</a> <span>›</span>
+            <a href="{% url 'cart:cart_detail' %}">Savatcha</a> <span>›</span>
+            <span>Buyurtma</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="checkout-layout">
+
+        <!-- Checkout Form -->
+        <div class="checkout-form-wrap fade-in">
+            <h2>Yetkazib berish ma'lumotlari</h2>
+
+            <form method="post" action="">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="form-group form-full">
+                        <label for="full_name">To'liq ism familiya *</label>
+                        <input type="text" id="full_name" name="full_name"
+                               value="{{ user.get_full_name }}"
+                               placeholder="Masalan: Aziz Karimov"
+                               class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefon raqami *</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="+998 90 123 45 67"
+                               class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email manzil</label>
+                        <input type="email" id="email" name="email"
+                               value="{{ user.email }}"
+                               placeholder="email@example.com"
+                               class="form-input">
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label for="address">Yetkazib berish manzili *</label>
+                        <textarea id="address" name="address" rows="3"
+                                  placeholder="Shahar, tuman, ko'cha, uy raqami..."
+                                  class="form-input form-textarea" required></textarea>
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label for="notes">Qo'shimcha izoh (ixtiyoriy)</label>
+                        <textarea id="notes" name="notes" rows="2"
+                                  placeholder="Maxsus talab yoki izoh..."
+                                  class="form-input form-textarea"></textarea>
+                    </div>
+                </div>
+
+                <div class="checkout-submit">
+                    <button type="submit" class="btn btn-gold btn-large">
+                        <i class="fas fa-check-circle"></i>
+                        Buyurtmani tasdiqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="checkout-summary slide-in-right">
+            <h3>Buyurtma xulosasi</h3>
+
+            <div class="checkout-items">
+                {% for item in cart_items %}
+                <div class="checkout-item">
+                    <div class="checkout-item-img">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% endif %}
+                        <span class="qty-badge">{{ item.quantity }}</span>
+                    </div>
+                    <div class="checkout-item-name">{{ item.product.name }}</div>
+                    <div class="checkout-item-price">{{ item.subtotal|floatformat:0 }} so'm</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="checkout-totals">
+                <div class="summary-row">
+                    <span>Mahsulotlar jami</span>
+                    <span>{{ total|floatformat:0 }} so'm</span>
+                </div>
+                <div class="summary-row">
+                    <span>Yetkazib berish</span>
+                    <span class="text-green">Bepul</span>
+                </div>
+                <hr>
+                <div class="summary-row summary-total">
+                    <strong>To'lash kerak</strong>
+                    <strong class="price-gold">{{ total|floatformat:0 }} so'm</strong>
+                </div>
+            </div>
+
+            <div class="payment-note">
+                <i class="fas fa-info-circle"></i>
+                To'lov yetkazib berganda (naqd pul yoki karta bilan) amalga oshiriladi.
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

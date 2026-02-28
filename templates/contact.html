@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-title">Biz bilan bog'laning</h1></div></div>
+<div class="container">
+    <div class="contact-layout">
+        <div class="contact-info fade-in">
+            <h2>Aloqa ma'lumotlari</h2>
+            <div class="contact-item"><i class="fas fa-phone"></i><div><strong>Telefon</strong><p>+998 90 123 45 67</p><p>+998 71 234 56 78</p></div></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><p>info@sotuvchiclub.uz</p></div></div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Manzil</strong><p>Toshkent shahri, Yunusobod tumani</p></div></div>
+            <div class="contact-item"><i class="fas fa-clock"></i><div><strong>Ish vaqti</strong><p>Dushanba–Shanba: 9:00–20:00</p></div></div>
+        </div>
+        <div class="contact-form-wrap slide-in-right">
+            <h2>Xabar yuboring</h2>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <div class="form-group"><label>Ismingiz *</label><input type="text" name="name" class="form-input" required></div>
+                <div class="form-group"><label>Email yoki telefon *</label><input type="text" name="email" class="form-input" required></div>
+                <div class="form-group"><label>Xabar *</label><textarea name="message" class="form-input form-textarea" rows="5" required></textarea></div>
+                <button type="submit" class="btn btn-gold btn-block"><i class="fas fa-paper-plane"></i> Yuborish</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

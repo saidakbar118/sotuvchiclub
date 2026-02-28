@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-title">Mening profilim</h1></div></div>
+<div class="container">
+    <div class="profile-layout">
+        <div class="profile-sidebar">
+            <div class="profile-avatar">{{ user.username|first|upper }}</div>
+            <h3>{{ user.get_full_name|default:user.username }}</h3>
+            <p>{{ user.email }}</p>
+            <nav class="profile-nav">
+                <a href="{% url 'users:profile' %}" class="active"><i class="fas fa-user"></i> Profil</a>
+                <a href="{% url 'orders:order_history' %}"><i class="fas fa-box"></i> Buyurtmalar</a>
+                <a href="{% url 'users:profile_edit' %}"><i class="fas fa-edit"></i> Tahrirlash</a>
+                <a href="{% url 'users:password_change' %}"><i class="fas fa-lock"></i> Parol</a>
+                <a href="{% url 'users:logout' %}" style="color:#e74c3c"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+            </nav>
+        </div>
+        <div class="profile-content fade-in">
+            <h2>Shaxsiy ma'lumotlar</h2>
+            <div class="profile-info-grid">
+                <div class="info-item"><label>Foydalanuvchi nomi</label><span>{{ user.username }}</span></div>
+                <div class="info-item"><label>Ism</label><span>{{ user.first_name|default:"—" }}</span></div>
+                <div class="info-item"><label>Familiya</label><span>{{ user.last_name|default:"—" }}</span></div>
+                <div class="info-item"><label>Email</label><span>{{ user.email|default:"—" }}</span></div>
+                <div class="info-item"><label>A'zo bo'lgan sana</label><span>{{ user.date_joined|date:"d.m.Y" }}</span></div>
+            </div>
+            <div class="profile-btns">
+                <a href="{% url 'users:profile_edit' %}" class="btn btn-gold"><i class="fas fa-edit"></i> Tahrirlash</a>
+                <a href="{% url 'users:password_change' %}" class="btn btn-outline"><i class="fas fa-lock"></i> Parolni o'zgartirish</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

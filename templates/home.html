@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <span class="hero-badge">✦ O'zbekistonning #1 do'koni</span>
+                <h1 class="hero-title">
+                    Sifatli mahsulotlar —
+                    <span class="text-gold">eng qulay narxlarda</span>
+                </h1>
+                <p class="hero-desc">SotuvchiClub da minglab mahsulotlar sizni kutmoqda. Tez yetkazib berish, ishonchli savdo, mukammal xizmat.</p>
+                <div class="hero-btns">
+                    <a href="{% url 'products:product_list' %}" class="btn btn-gold">
+                        <span>Xarid qilish</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'products:about' %}" class="btn btn-outline">
+                        Biz haqimizda
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num">10,000+</span>
+                        <span class="stat-label">Mahsulotlar</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-num">50,000+</span>
+                        <span class="stat-label">Mijozlar</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-num">4.9 ★</span>
+                        <span class="stat-label">Reyting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual slide-in-right">
+                <div class="hero-card-float">
+                    <div class="float-card card1">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Tez yetkazib berish</span>
+                    </div>
+                    <div class="float-card card2">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Kafolat bilan</span>
+                    </div>
+                    <div class="float-card card3">
+                        <i class="fas fa-star"></i>
+                        <span>Premium sifat</span>
+                    </div>
+                    <div class="hero-circle">
+                        <div class="circle-inner">
+                            <span class="logo-icon-big">◆</span>
+                            <span>SC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES STRIP ===== -->
+<section class="features-strip">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-item fade-up">
+                <i class="fas fa-shipping-fast"></i>
+                <div>
+                    <h4>Tez yetkazib berish</h4>
+                    <p>24-48 soat ichida</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.1s">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <h4>Xavfsiz to'lov</h4>
+                    <p>100% himoyalangan</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.2s">
+                <i class="fas fa-undo-alt"></i>
+                <div>
+                    <h4>Qaytarish kafolati</h4>
+                    <p>30 kun ichida</p>
+                </div>
+            </div>
+            <div class="feature-item fade-up" style="animation-delay: 0.3s">
+                <i class="fas fa-headset"></i>
+                <div>
+                    <h4>24/7 Yordam</h4>
+                    <p>Doim siz bilan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+{% if categories %}
+<section class="section categories-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Kategoriyalar</span>
+            <h2 class="section-title">Nima qidiryapsiz?</h2>
+        </div>
+        <div class="categories-grid">
+            {% for category in categories %}
+            <a href="{% url 'products:product_list' %}?category={{ category.slug }}" class="category-card fade-up" style="animation-delay: {{ forloop.counter0 }}00ms">
+                <div class="category-icon">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% else %}
+                        <i class="fas fa-tag"></i>
+                    {% endif %}
+                </div>
+                <span class="category-name">{{ category.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+{% if featured_products %}
+<section class="section products-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Tavsiya etilgan</span>
+            <h2 class="section-title">Eng mashhur mahsulotlar</h2>
+            <a href="{% url 'products:product_list' %}" class="section-link">Barchasini ko'rish <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="products-grid">
+            {% for product in featured_products %}
+            {% include 'includes/product_card.html' with product=product %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== PROMO BANNER ===== -->
+<section class="promo-banner">
+    <div class="container">
+        <div class="promo-content fade-in">
+            <span class="promo-badge">Chegirma</span>
+            <h2>Yangi a'zolarga <span class="text-gold">20% chegirma!</span></h2>
+            <p>Ro'yxatdan o'ting va birinchi buyurtmangizga maxsus chegirma oling.</p>
+            {% if not user.is_authenticated %}
+            <a href="{% url 'users:register' %}" class="btn btn-gold">Hozir ro'yxatdan o'ting</a>
+            {% else %}
+            <a href="{% url 'products:product_list' %}" class="btn btn-gold">Xarid qilish</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEW ARRIVALS ===== -->
+{% if new_products %}
+<section class="section products-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Yangiliklar</span>
+            <h2 class="section-title">Yangi kelgan mahsulotlar</h2>
+            <a href="{% url 'products:product_list' %}" class="section-link">Barchasini ko'rish <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="products-grid">
+            {% for product in new_products %}
+            {% include 'includes/product_card.html' with product=product %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== TRUST SECTION ===== -->
+<section class="section trust-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Mijozlarimiz</span>
+            <h2 class="section-title">Nega SotuvchiClub?</h2>
+        </div>
+        <div class="trust-grid">
+            <div class="trust-card fade-up">
+                <div class="trust-icon"><i class="fas fa-award"></i></div>
+                <h3>Sifat kafolati</h3>
+                <p>Har bir mahsulot sifat nazoratidan o'tgan. Sifatsiz mahsulotni bepul almashtiring.</p>
+            </div>
+            <div class="trust-card fade-up" style="animation-delay: 0.15s">
+                <div class="trust-icon"><i class="fas fa-truck"></i></div>
+                <h3>Butun O'zbekistonga</h3>
+                <p>Toshkent va barcha viloyatlarga 1-3 kun ichida yetkazib beramiz.</p>
+            </div>
+            <div class="trust-card fade-up" style="animation-delay: 0.3s">
+                <div class="trust-icon"><i class="fas fa-heart"></i></div>
+                <h3>Mijoz birinchi</h3>
+                <p>Har qanday muammo bo'lsa, 24 soat ichida hal qilamiz. Siz biz uchun muhimsiz.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
